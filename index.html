@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf4e6">
+<title>Siku & Roshni — A Royal Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fdf8ee;
+  --cream:#f7ebd6;
+  --emerald:#0e3d34;
+  --ruby:#7a1c36;
+  --gold:#c4973c;
+  --gold-light:#e8c872;
+  --ink:#231815;
+  --muted:#634743;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100svh}
+body.lang-or{font-family:'Noto Sans Oriya','Cormorant Garamond',serif}
+button,a,input,textarea{font:inherit}
+button{cursor:pointer}
+
+/* Top Scroll Progress Bar */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;z-index:60;
+  background:linear-gradient(90deg,var(--emerald),var(--gold-light),var(--ruby));
+  pointer-events:none;
+}
+
+/* Language Toggle (Top-Right) */
+.lang-toggle{
+  position:fixed;top:14px;right:14px;z-index:55;
+  display:inline-flex;align-items:center;
+  background:rgba(255,252,245,.94);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(196,151,60,.65);border-radius:99px;padding:2px;
+  box-shadow:0 6px 18px rgba(14,61,52,.14);
+}
+.lang-toggle button{
+  border:none;background:transparent;color:var(--emerald);
+  padding:4px 10px;border-radius:99px;
+  font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;transition:.25s;
+}
+.lang-toggle button.active{background:var(--emerald);color:#fceabb}
+
+/* Ambient Floating Petals */
+.petal-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{
+  position:absolute;top:-20px;border-radius:60% 0 60% 0;
+  background:radial-gradient(circle at 30% 30%,#ffe4ec,#c4973c);
+  opacity:.7;animation:petalDrift linear forwards;
+}
+@keyframes petalDrift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  15%{opacity:.75}
+  100%{transform:translate3d(var(--dx),106vh,0) rotate(360deg);opacity:0}
+}
+
+/* =========================================================
+   1. OPENING SILK CURTAIN WITH SATIN BOW & "PULL THE PEARLS"
+   ========================================================= */
+#curtain{
+  position:fixed;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 18%,rgba(255,255,255,.85),transparent 48%),
+    linear-gradient(180deg,#fdf5e8 0%,#f1dfbe 52%,#e6cca0 100%);
+  transition:transform 1.15s cubic-bezier(.77,0,.175,1),opacity .8s ease;
+  overflow:hidden;
+}
+#curtain::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(196,151,60,.55) 12px 16px),
+             linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));
+  box-shadow:0 4px 18px rgba(122,28,54,.25);
+}
+#curtain.lifted{transform:translateY(-104%);pointer-events:none}
+.curtain-eyebrow{
+  letter-spacing:.24em;text-transform:uppercase;
+  font:600 10.5px 'Montserrat','Noto Sans Oriya',sans-serif;color:var(--ruby);
+}
+.curtain-names{
+  font-family:'Alex Brush',cursive;
+  font-size:clamp(54px,13vw,92px);line-height:1.05;margin:10px 0 6px;
+  background:linear-gradient(110deg,var(--ruby) 12%,var(--gold) 46%,var(--gold-light) 55%,var(--ruby) 88%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 4.5s linear infinite;
+}
+body.lang-or .curtain-names{font-family:'Noto Sans Oriya',serif;font-size:clamp(36px,8vw,58px)}
+@keyframes shimmer{to{background-position:220% center}}
+.curtain-meta{
+  font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;
+  letter-spacing:.18em;color:var(--emerald);margin-bottom:24px;
+}
+
+/* Satin Ribbon & Pearl Pull Bow */
+.ribbon-band{
+  position:relative;width:100%;height:14px;margin:26px 0 28px;
+  background:linear-gradient(180deg,#a62c4e,var(--ruby),#541023);
+  box-shadow:0 4px 14px rgba(122,28,54,.28);
+  display:flex;align-items:center;justify-content:center;
+}
+.bow-trigger{
+  position:relative;background:none;border:none;padding:0;
+  display:flex;flex-direction:column;align-items:center;
+  transition:transform .3s ease;
+}
+.bow-trigger:hover{transform:scale(1.06)}
+.bow-trigger svg{width:130px;height:78px;filter:drop-shadow(0 6px 14px rgba(122,28,54,.35))}
+.pearl-strand{
+  display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-10px;
+  animation:pearlSway 2.2s ease-in-out infinite;
+}
+.pearl-strand span{
+  width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff,#f3dfb8 65%,#c4973c);
+  box-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+@keyframes pearlSway{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.pull-label{
+  font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ruby);margin-top:8px;
+}
+.skip-btn{
+  position:fixed;right:18px;bottom:22px;z-index:52;
+  background:rgba(255,252,245,.9);border:1px solid var(--gold);color:var(--emerald);
+  padding:8px 16px;border-radius:99px;font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+#curtain.lifted .skip-btn{opacity:0;pointer-events:none}
+
+/* =========================================================
+   2. HERO SECTION
+   ========================================================= */
+.hero{
+  min-height:100svh;padding:86px 20px 104px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#fffefb 0%,#fbf0da 56%,#ecd4ac 100%);
+}
+.hero-arch{
+  max-width:520px;width:100%;padding:48px 24px 38px;
+  border:2px solid rgba(196,151,60,.65);
+  border-radius:260px 260px 22px 22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(253,246,232,.84));
+  box-shadow:inset 0 0 0 7px rgba(14,61,52,.06),0 22px 54px rgba(14,61,52,.11);
+}
+.hero-ganesh{width:68px;height:74px;margin:0 auto 10px;filter:drop-shadow(0 0 10px rgba(196,151,60,.45))}
+.eyebrow{
+  letter-spacing:.24em;text-transform:uppercase;
+  font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;color:var(--gold);
+}
+body.lang-or .eyebrow{letter-spacing:.05em;text-transform:none;font-size:12px}
+.hero h1{
+  font-family:'Alex Brush',cursive;font-size:clamp(60px,14vw,108px);
+  font-weight:400;line-height:1.05;margin:10px 0 8px;
+  background:linear-gradient(110deg,var(--ruby) 12%,var(--gold) 46%,var(--gold-light) 55%,var(--ruby) 88%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 4.5s linear infinite;
+}
+body.lang-or .hero h1{font-family:'Noto Sans Oriya',serif;font-size:clamp(42px,10vw,74px);line-height:1.35}
+.hero .amp{font-size:.45em;display:block;color:var(--ruby);margin:4px 0}
+.hero .date{font-size:clamp(16px,3.5vw,21px);letter-spacing:.18em;color:var(--emerald);font-weight:600;margin:14px 0 4px}
+.hero .sub{font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.2em;color:var(--ruby);margin-bottom:18px}
+.hero .desc{font-size:17px;line-height:1.8;color:var(--muted);max-width:420px;margin:0 auto 24px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:99px;text-decoration:none;
+  border:1.5px solid var(--gold);background:rgba(255,252,245,.9);color:var(--emerald);
+  font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  transition:.3s;
+}
+.btn:hover{background:var(--emerald);color:#fceabb;border-color:var(--emerald);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(110deg,var(--emerald),#175c4f,var(--emerald));color:#fceabb;border-color:var(--gold);box-shadow:0 8px 22px rgba(14,61,52,.25)}
+
+/* Generic Section Shell */
+section{padding:86px 20px;position:relative}
+.inner{max-width:760px;margin:0 auto;text-align:center}
+.section-title{font-size:clamp(34px,7vw,52px);font-weight:400;margin:8px 0 26px;color:var(--emerald)}
+.section-title em{font-family:'Alex Brush',cursive;font-style:normal;color:var(--ruby);font-size:1.15em}
+body.lang-or .section-title em{font-family:'Noto Sans Oriya',serif;font-size:.95em}
+
+/* Scroll Reveal Helper */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   3. "OUR INVITATION" ENVELOPE / SEAL CARD
+   ========================================================= */
+.invitation-sec{background:linear-gradient(180deg,#fdf8ee,#f6ebd6)}
+.env-card{
+  position:relative;max-width:520px;margin:0 auto;
+  border:1.5px solid var(--gold);border-radius:18px;
+  background:#fffdf8;box-shadow:0 18px 46px rgba(14,61,52,.1);
+  overflow:hidden;cursor:pointer;
+}
+.env-cover{
+  position:absolute;inset:0;z-index:3;
+  background:linear-gradient(155deg,#f8ead4,#edd3b0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  transition:transform .95s cubic-bezier(.77,0,.175,1),opacity .65s ease;
+  transform-origin:top center;
+  border-bottom:2px solid var(--gold);
+}
+.env-card.opened .env-cover{transform:translateY(-102%);opacity:0;pointer-events:none}
+.wax-seal{
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#a62c4e,var(--ruby) 65%,#4a0d1e);
+  color:#fceabb;display:grid;place-items:center;
+  font:600 18px 'Cormorant Garamond',serif;
+  border:2px solid var(--gold-light);
+  box-shadow:0 6px 18px rgba(122,28,54,.38);
+}
+.env-cover small{font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.18em;color:var(--ruby);text-transform:uppercase}
+.env-content{padding:38px 24px 34px}
+.couple-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:22px 0}
+.couple-pair h3{font-family:'Alex Brush',cursive;font-size:clamp(28px,5vw,38px);font-weight:400;color:var(--ruby);margin:4px 0}
+body.lang-or .couple-pair h3{font-family:'Noto Sans Oriya',serif;font-size:20px}
+.couple-pair p{font:600 9.5px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.18em;color:var(--gold2);margin:0}
+.couple-pair small{display:block;font-size:14px;line-height:1.55;color:var(--muted);margin-top:6px}
+.couple-heart{font-size:24px;color:var(--ruby)}
+
+/* =========================================================
+   4. "SAVE THE DATE" INTERACTIVE CALENDAR (JAN 2027)
+   ========================================================= */
+.calendar-sec{background:radial-gradient(ellipse at center,#fffefb,#f5e6cc)}
+.cal-arch{
+  position:relative;max-width:440px;margin:0 auto;padding:42px 24px 32px;
+  border:1.5px solid var(--gold);border-radius:200px 200px 20px 20px;
+  background:#fffdf8;box-shadow:0 18px 46px rgba(14,61,52,.1);
+}
+.cal-seal{margin:-12px auto 12px}
+.cal-month{font-family:'Alex Brush',cursive;font-size:38px;color:var(--ruby);margin:4px 0 14px}
+body.lang-or .cal-month{font-family:'Noto Sans Oriya',serif;font-size:24px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 18px;font-family:'Montserrat','Noto Sans Oriya',sans-serif}
+.cal-dow{font-size:10px;font-weight:600;color:var(--gold2);padding:6px 0}
+.cal-day{
+  aspect-ratio:1;display:grid;place-items:center;font-size:13px;color:var(--ink);
+  position:relative;border-radius:50%;transition:.3s;
+}
+.cal-day.mark-wedding::after,.cal-day.mark-reception::after{
+  content:"";position:absolute;inset:2px;border-radius:50%;
+  border:2px solid var(--ruby);animation:heartRing 1.8s ease-in-out infinite;
+}
+.cal-day.mark-wedding{color:var(--ruby);font-weight:600;background:rgba(122,28,54,.08)}
+.cal-day.mark-reception{color:var(--emerald);font-weight:600;background:rgba(14,61,52,.1)}
+.cal-day.mark-reception::after{border-color:var(--emerald);animation-delay:.4s}
+@keyframes heartRing{0%,100%{transform:scale(.95);opacity:.9}50%{transform:scale(1.08);opacity:.5}}
+.cal-legend{display:flex;justify-content:center;gap:18px;font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;margin-bottom:18px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+/* =========================================================
+   5. "THE CELEBRATIONS" UNFOLDING PAPER FAN CARDS
+   ========================================================= */
+.celebrations-sec{background:linear-gradient(180deg,#fdf8ee,#f4e5ca)}
+.fan-stack{display:flex;flex-direction:column;gap:40px;max-width:560px;margin:10px auto 0}
+.fan-card{
+  background:#fffdf8;border:1.5px solid rgba(196,151,60,.45);border-radius:20px;
+  padding:28px 20px 26px;box-shadow:0 12px 30px rgba(14,61,52,.07);
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.fan-card.is-reception{
+  background:linear-gradient(145deg,#7a1c36,#4a0e20);
+  border:2px solid var(--gold-light);color:#fff8e8;
+  box-shadow:0 16px 38px rgba(122,28,54,.28);
+}
+.fan-stage{height:106px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin-bottom:10px}
+.fan-blades{position:relative;width:190px;height:95px}
+.blade{
+  position:absolute;bottom:0;left:50%;width:18px;height:92px;margin-left:-9px;
+  border-radius:10px 10px 3px 3px;transform-origin:50% 96%;
+  background:var(--fc,var(--emerald));
+  border:1px solid rgba(255,248,232,.55);
+  box-shadow:inset 0 12px 16px rgba(255,255,255,.18);
+  transition:transform .95s cubic-bezier(.22,1,.36,1);
+  transform:rotate(0deg);
+}
+.fan-card.open .blade:nth-child(1){transform:rotate(-68deg)}
+.fan-card.open .blade:nth-child(2){transform:rotate(-45deg)}
+.fan-card.open .blade:nth-child(3){transform:rotate(-22deg)}
+.fan-card.open .blade:nth-child(4){transform:rotate(0deg)}
+.fan-card.open .blade:nth-child(5){transform:rotate(22deg)}
+.fan-card.open .blade:nth-child(6){transform:rotate(45deg)}
+.fan-card.open .blade:nth-child(7){transform:rotate(68deg)}
+.fan-hub{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:28px;height:28px;border-radius:50%;background:var(--gold);
+  border:2px solid #fff8e8;display:grid;place-items:center;
+  font-size:12px;color:#2b1118;z-index:4;box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.fan-body{opacity:.25;transform:translateY(10px);transition:.7s ease .2s}
+.fan-card.open .fan-body{opacity:1;transform:none}
+.fan-card h3{font-size:26px;font-weight:600;margin:8px 0 4px;color:var(--emerald)}
+.fan-card.is-reception h3{font-size:34px;color:#fff8e8;letter-spacing:.02em}
+.fan-card .f-date{font:600 10.5px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.14em;color:var(--ruby);text-transform:uppercase}
+.fan-card.is-reception .f-date{color:var(--gold-light)}
+.fan-card .f-time{font-size:16px;color:var(--muted);margin-top:6px}
+.fan-card.is-reception .f-time{color:#fceabb;font-weight:600;font-size:17px}
+.fan-card .f-badge{
+  display:inline-block;margin-bottom:8px;padding:3px 11px;border-radius:99px;
+  background:var(--gold-light);color:#2b1118;
+  font:600 9px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+}
+
+/* =========================================================
+   6. "LITTLE MOMENTS" CURTAIN-REVEAL FRAMES
+   ========================================================= */
+.moments-sec{background:#fdf8ee}
+.moments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:0 auto}
+.moment-frame{
+  position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
+  border:1.5px solid var(--gold);background:linear-gradient(155deg,#fffaf2,#e8d0ad);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;
+  cursor:pointer;
+}
+.moment-curtain{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,#f5e3c6,#e5c99f);
+  border-bottom:3px solid var(--gold);
+  display:grid;place-items:center;font-size:22px;color:var(--ruby);
+  transition:transform .9s cubic-bezier(.77,0,.175,1);
+}
+.moment-frame.in .moment-curtain{transform:translateY(-102%)}
+.moment-frame .sym{font-size:34px;color:var(--ruby)}
+.moment-frame small{font:600 9px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.16em;color:var(--emerald);margin-top:8px}
+
+/* =========================================================
+   7. VENUE ARCHWAY & FAMILY SECTION
+   ========================================================= */
+.venue-sec{background:linear-gradient(180deg,#f7ebd6,#fdf8ee)}
+.venue-arch{
+  max-width:520px;margin:0 auto;padding:42px 24px 32px;
+  border:1.5px solid var(--gold);border-radius:240px 240px 20px 20px;
+  background:#fffdf8;box-shadow:0 16px 40px rgba(14,61,52,.09);
+}
+.venue-arch .pin{font-size:28px;margin-bottom:6px}
+.venue-arch h3{font-size:28px;font-weight:400;margin:6px 0;color:var(--emerald)}
+.venue-arch p{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+
+.family-sec{background:#fdf8ee}
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.family-sec h4{font-size:20px;font-weight:600;color:var(--ruby);margin:0 0 8px}
+.family-sec p{font-size:16px;line-height:1.85;margin:0;color:var(--ink)}
+.elders-col{
+  display:inline-block;text-align:center;line-height:2.05;
+  padding:14px 20px;border:1px solid rgba(196,151,60,.45);
+  border-radius:14px;background:#fffdf8;margin-top:6px;
+}
+.awaiting-box{
+  margin-top:28px;padding:22px;border:1px solid rgba(196,151,60,.5);
+  border-radius:14px;background:#fffaf2;
+}
+
+/* =========================================================
+   8. "YOUR REPLY / BLESSINGS" CARD
+   ========================================================= */
+.reply-sec{background:linear-gradient(180deg,var(--emerald),#092923);color:#fdf8ee;padding-bottom:96px}
+.reply-sec .section-title{color:#fceabb}
+.reply-sec .section-title em{color:var(--gold-light)}
+.reply-card{
+  max-width:480px;margin:0 auto;padding:30px 24px;border-radius:20px;
+  background:#fffdf8;color:var(--ink);border:2px solid var(--gold);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left;
+}
+.reply-card label{display:block;font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.14em;color:var(--emerald);text-transform:uppercase;margin:14px 0 6px}
+.reply-card input,.reply-card textarea{
+  width:100%;padding:10px 12px;border:1px solid rgba(196,151,60,.55);
+  border-radius:10px;background:#fdf8ee;color:var(--ink);font-size:15px;
+}
+.stepper{display:inline-flex;align-items:center;gap:14px;margin-top:4px}
+.stepper button{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);
+  background:#fff;color:var(--emerald);font-weight:600;
+}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:14px}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;text-transform:none;letter-spacing:0;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink)}
+.checks input{width:auto}
+.reply-preview{
+  display:none;margin-top:16px;padding:14px;border-radius:12px;
+  background:rgba(14,61,52,.08);border:1px solid var(--gold);color:var(--emerald);
+  font-size:15px;text-align:center;
+}
+.call-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 12px}
+.call-pill{
+  padding:11px 20px;border-radius:99px;text-decoration:none;
+  border:1.5px solid var(--gold-light);background:rgba(255,252,245,.1);color:#fceabb;
+  font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.08em;
+}
+.call-pill:hover{background:var(--gold-light);color:var(--emerald)}
+
+/* Closing Footer */
+footer{
+  background:#071f1a;color:#f1d382;text-align:center;
+  padding:34px 20px 104px;font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;
+  letter-spacing:.18em;line-height:2;
+}
+.back-top{margin-bottom:14px;border-color:var(--gold-light);color:#fceabb;background:transparent}
+
+/* =========================================================
+   9. FIXED BOTTOM NAVIGATION CHROME (MUSIC + PILL + MENU)
+   ========================================================= */
+.bottom-dock{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:45;
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+}
+.dock-btn{
+  pointer-events:auto;width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--gold);background:rgba(255,252,245,.95);
+  backdrop-filter:blur(8px);color:var(--emerald);
+  display:grid;place-items:center;font-size:18px;
+  box-shadow:0 6px 20px rgba(14,61,52,.2);
+}
+.dock-btn.playing{background:var(--emerald);color:#fceabb}
+.dock-pill{
+  pointer-events:auto;padding:8px 18px;border-radius:99px;
+  border:1px solid var(--gold);background:rgba(255,252,245,.95);
+  backdrop-filter:blur(8px);color:var(--emerald);
+  font:600 10.5px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.1em;
+  box-shadow:0 6px 20px rgba(14,61,52,.16);
+}
+
+/* Quick-Jump Drawer Menu */
+.nav-drawer{
+  position:fixed;inset:0;z-index:48;background:rgba(14,61,52,.45);
+  backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;
+}
+.nav-drawer.open{display:flex}
+.nav-sheet{
+  width:min(100%,480px);background:#fffdf8;border-radius:24px 24px 0 0;
+  padding:24px 20px 30px;border-top:2px solid var(--gold);text-align:center;
+  animation:sheetUp .3s ease;
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.nav-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.nav-links a{
+  padding:11px;border-radius:12px;border:1px solid rgba(196,151,60,.45);
+  text-decoration:none;color:var(--emerald);font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;
+  background:#fdf8ee;
+}
+.nav-links a:hover{background:var(--emerald);color:#fceabb}
+
+@media(max-width:600px){
+  section{padding:68px 16px}
+  .couple-pair,.family-grid{grid-template-columns:1fr;gap:12px}
+  .moments-grid{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="petal-layer" id="petalLayer"></div>
+
+<!-- Reusable Lord Ganesha SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7ebc8"/>
+      <stop offset="50%" stop-color="#c4973c"/>
+      <stop offset="100%" stop-color="#7a1c36"/>
+    </linearGradient>
+    <symbol id="lord-ganesha" viewBox="0 0 200 220">
+      <circle cx="100" cy="14" r="4.5" fill="url(#gGold)"/>
+      <rect x="86" y="22" width="28" height="4.5" rx="2.25" fill="url(#gGold)"/>
+      <rect x="78" y="30" width="44" height="5" rx="2.5" fill="url(#gGold)"/>
+      <rect x="69" y="38.5" width="62" height="5.5" rx="2.75" fill="url(#gGold)"/>
+      <path d="M100 49 C103 49 103.5 60 100 62 C96.5 60 97 49 100 49 Z" fill="url(#gGold)"/>
+      <path d="M92 52 C74 44 50 48 41 61 C47 72 56 85 65 96 C66 97 67.5 96 67 94 C64 84 60 73 56 65 C65 59 79 60 85 71 C88 78 89 88 92 96 C89 101 84 106 81 110 C85 110 91 107 95 103 C103 114 114 125 115 138 C116 149 105 154 93 160 C82 166 78 178 88 187 C92 190 96 191 98 189 C92 183 91 174 99 169 C112 162 125 153 124 137 C123 121 109 108 100 94 C94 84 96 64 92 52 Z" fill="url(#gGold)"/>
+      <path d="M108 52 C126 44 150 48 159 61 C153 72 144 85 135 96 C134 97 132.5 96 133 94 C136 84 140 73 144 65 C135 59 121 60 115 71 C111 78 110 89 113 96 C116 100 120 104 123 107 C119 107 115 105 111 102 C117 112 132 124 133 141 C134 157 121 168 108 175 C103 177 102 183 106 186 C110 189 116 186 116 181 C116 178 113 176 111 177 C124 171 141 159 140 140 C139 121 122 108 112 96 C105 86 104 64 108 52 Z" fill="url(#gGold)"/>
+      <rect x="78" y="196" width="44" height="4.5" rx="2.25" fill="url(#gGold)"/>
+      <rect x="87" y="204" width="26" height="4" rx="2" fill="url(#gGold)"/>
+      <circle cx="100" cy="214" r="3.8" fill="url(#gGold)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Bilingual Toggle -->
+<div class="lang-toggle" role="group" aria-label="Language">
+  <button type="button" id="btnEn" class="active">EN</button>
+  <button type="button" id="btnOr">ଓଡ଼ିଆ</button>
+</div>
+
+<!-- 1. OPENING CURTAIN: Pull the Pearls -->
+<div id="curtain">
+  <div class="curtain-eyebrow" data-en="Om Sri Sri Ganeshaya Namah" data-or="॥ ଓଁ ଶ୍ରୀ ଶ୍ରୀ ଗଣେଶାୟ ନମଃ ॥">Om Sri Sri Ganeshaya Namah</div>
+  <div class="curtain-names" data-en="Siku &amp; Roshni" data-or="ସିକୁ ଓ ରୋଶନୀ">Siku &amp; Roshni</div>
+  <div class="curtain-meta" data-en="26 JANUARY 2027 · BALANGIR" data-or="୨୬ ଜାନୁଆରୀ ୨୦୨୭ · ବଲାଙ୍ଗିର">26 JANUARY 2027 · BALANGIR</div>
+  <div class="ribbon-band">
+    <button type="button" class="bow-trigger" id="pullBowBtn" aria-label="Pull the pearls to open invitation">
+      <svg viewBox="0 0 140 84" fill="none">
+        <path d="M68 42 C42 12 10 18 14 44 C18 66 48 56 68 42 Z" fill="#8e2342" stroke="#f3dfb8" stroke-width="1.5"/>
+        <path d="M72 42 C98 12 130 18 126 44 C122 66 92 56 72 42 Z" fill="#8e2342" stroke="#f3dfb8" stroke-width="1.5"/>
+        <path d="M64 46 L42 80 L58 72 L68 50 Z" fill="#6b162f"/>
+        <path d="M76 46 L98 80 L82 72 L72 50 Z" fill="#6b162f"/>
+        <circle cx="70" cy="42" r="10" fill="#a62c4e" stroke="#f3dfb8" stroke-width="2"/>
+      </svg>
+      <div class="pearl-strand"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+  <div class="pull-label" data-en="Pull the pearls to unveil" data-or="ଖୋଲିବା ପାଇଁ ମୁକ୍ତାକୁ ସ୍ପର୍ଶ କରନ୍ତୁ">Pull the pearls to unveil</div>
+  <button type="button" class="skip-btn" id="skipBtn" data-en="Skip opening" data-or="ସିଧା ଦେଖନ୍ତୁ">Skip opening</button>
+</div>
+
+<!-- 2. HERO -->
+<header class="hero" id="home" data-section-name="Our invitation">
+  <div class="hero-arch">
+    <svg class="hero-ganesh"><use href="#lord-ganesha"/></svg>
+    <div class="eyebrow" data-en="Om Sri Sri Prajapataye Namah" data-or="॥ ଓଁ ଶ୍ରୀ ଶ୍ରୀ ପ୍ରଜାପତୟେ ନମଃ ॥">Om Sri Sri Prajapataye Namah</div>
+    <h1>
+      <span data-en="Siku" data-or="ସିକୁ">Siku</span>
+      <span class="amp">♥</span>
+      <span data-en="Roshni" data-or="ରୋଶନୀ">Roshni</span>
+    </h1>
+    <div class="date" data-en="26 · JANUARY · 2027" data-or="୨୬ · ଜାନୁଆରୀ · ୨୦୨୭">26 · JANUARY · 2027</div>
+    <div class="sub" data-en="Magha Krushnapaksha Panchami" data-or="ମାଘ କୃଷ୍ଣପକ୍ଷ ପଞ୍ଚମୀ">Magha Krushnapaksha Panchami</div>
+    <p class="desc" data-en="With the blessings of our elders and families, we joyfully invite you to celebrate the sacred union of <strong>Ayushman Premananda (Siku)</strong> &amp; <strong>Ayushmati Bonashri (Roshni)</strong>." data-or="ଗୁରୁଜନ ଓ ପରିବାରବର୍ଗଙ୍କ ଆଶୀର୍ବାଦରୁ, <strong>ଆୟୁଷ୍ମାନ ପ୍ରେମାନନ୍ଦ (ସିକୁ)</strong> ଓ <strong>ଆୟୁଷ୍ମତୀ ବୋନାଶ୍ରୀ (ରୋଶନୀ)</strong>ଙ୍କ ଶୁଭ ବିବାହ ଉତ୍ସବରେ ସପରିବାର ସାଦର ନିମନ୍ତ୍ରଣ ।">With the blessings of our elders and families, we joyfully invite you to celebrate the sacred union of <strong>Ayushman Premananda (Siku)</strong> &amp; <strong>Ayushmati Bonashri (Roshni)</strong>.</p>
+    <a class="btn primary" href="#invitation" data-en="Open our invitation ↓" data-or="ନିମନ୍ତ୍ରଣ ଦେଖନ୍ତୁ ↓">Open our invitation ↓</a>
+  </div>
+</header>
+
+<!-- 3. OUR INVITATION (ENVELOPE UNVEIL) -->
+<section class="invitation-sec" id="invitation" data-section-name="Our invitation">
+  <div class="inner reveal">
+    <div class="eyebrow" data-en="With love &amp; warmth" data-or="ସ୍ନେହ ଓ ଶୁଭାଶୀର୍ବାଦ ସହ">With love &amp; warmth</div>
+    <h2 class="section-title"><span data-en="Our " data-or=""></span><em data-en="invitation" data-or="ଆମ ନିମନ୍ତ୍ରଣ">invitation</em></h2>
+    <div class="env-card" id="envCard">
+      <div class="env-cover">
+        <div class="wax-seal">S&amp;R</div>
+        <small data-en="Tap seal to reveal" data-or="ଖୋଲିବା ପାଇଁ ସ୍ପର୍ଶ କରନ୍ତୁ">Tap seal to reveal</small>
+      </div>
+      <div class="env-content">
+        <p style="font-size:17px;line-height:1.8;color:var(--muted);margin:0" data-en="Dear family and friends,<br>We would love your blessings as our families come together." data-or="ପ୍ରିୟ ପରିବାର ଓ ବନ୍ଧୁବର୍ଗ,<br>ଆପଣଙ୍କ ଉପସ୍ଥିତି ଓ ଶୁଭାଶୀର୍ବାଦ ଆମ ପାଇଁ ଏକାନ୍ତ କାମ୍ୟ ।">Dear family and friends,<br>We would love your blessings as our families come together.</p>
+        <div class="couple-pair">
+          <div>
+            <p data-en="THE GROOM · SIKU" data-or="ବର · ସିକୁ">THE GROOM · SIKU</p>
+            <h3 data-en="Premananda" data-or="ପ୍ରେମାନନ୍ଦ">Premananda</h3>
+            <small data-en="Only Son of<br>Smt. Suryakanti Patel &amp; Late Sri Rajkumar Patel<br>Satyanarayan Pada, Duduka, Balangir" data-or="ଶ୍ରୀମତୀ ସୂର୍ଯ୍ୟକାନ୍ତି ପଟେଲ ଓ ସ୍ୱର୍ଗତ ରାଜକୁମାର ପଟେଲଙ୍କ ଏକମାତ୍ର ପୁତ୍ର<br>ସତ୍ୟନାରାୟଣ ପଡା, ଡୁଡୁକା, ବଲାଙ୍ଗିର">Only Son of<br>Smt. Suryakanti Patel &amp; Late Sri Rajkumar Patel<br>Satyanarayan Pada, Duduka, Balangir</small>
+          </div>
+          <div class="couple-heart">♥</div>
+          <div>
+            <p data-en="THE BRIDE · ROSHNI" data-or="କନ୍ୟା · ରୋଶନୀ">THE BRIDE · ROSHNI</p>
+            <h3 data-en="Bonashri" data-or="ବୋନାଶ୍ରୀ">Bonashri</h3>
+            <small data-en="Only Daughter of<br>Smt. Deepanjali Naik &amp; Sri Parshuram Sai<br>Resident of Odiapali" data-or="ଶ୍ରୀମତୀ ଦୀପାଞ୍ଜଳି ନାଏକ ଓ ଶ୍ରୀଯୁକ୍ତ ପର୍ଶୁରାମ ସାଏଙ୍କ ଏକମାତ୍ର କନ୍ୟା<br>ଓଡିଆପାଲି ନିବାସୀ">Only Daughter of<br>Smt. Deepanjali Naik &amp; Sri Parshuram Sai<br>Resident of Odiapali</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SAVE THE DATE CALENDAR (JANUARY 2027) -->
+<section class="calendar-sec" id="save-date" data-section-name="Save the date">
+  <div class="inner reveal">
+    <h2 class="section-title"><span data-en="Save the " data-or=""></span><em data-en="date" data-or="ତାରିଖ ସଂରକ୍ଷଣ">date</em></h2>
+    <div class="cal-arch">
+      <div class="wax-seal cal-seal" style="width:52px;height:52px;font-size:14px">S&amp;R</div>
+      <div class="cal-month" data-en="January 2027" data-or="ଜାନୁଆରୀ ୨୦୨୭">January 2027</div>
+      <div class="cal-grid">
+        <div class="cal-dow">Su</div><div class="cal-dow">Mo</div><div class="cal-dow">Tu</div><div class="cal-dow">We</div><div class="cal-dow">Th</div><div class="cal-dow">Fr</div><div class="cal-dow">Sa</div>
+        <!-- Jan 1, 2027 is Friday (5 empty cells) -->
+        <div></div><div></div><div></div><div></div><div></div><div class="cal-day">1</div><div class="cal-day">2</div>
+        <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
+        <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
+        <div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div>
+        <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day mark-wedding">26</div><div class="cal-day mark-reception">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+        <div class="cal-day">31</div>
+      </div>
+      <div class="cal-legend">
+        <span><i style="background:var(--ruby)"></i><span data-en="26 Jan · Wedding" data-or="୨୬ ଜାନୁଆରୀ · ବିବାହ">26 Jan · Wedding</span></span>
+        <span><i style="background:var(--emerald)"></i><span data-en="27 Jan · Reception" data-or="୨୭ ଜାନୁଆରୀ · ରିସେପ୍ସନ୍">27 Jan · Reception</span></span>
+      </div>
+      <a class="btn primary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Siku+%26+Roshni+%E2%80%94+Wedding+%26+Reception&dates=20270126T133500Z/20270127T170000Z&location=Satyanarayan+Pada%2C+Balangir%2C+Odisha&details=Wedding+of+Ayushman+Premananda+(Siku)+%26+Ayushmati+Bonashri+(Roshni)+on+26+Jan+2027%2C+followed+by+Reception+on+27+Jan+2027+at+7%3A30+PM+at+Satyanarayan+Pada%2C+Balangir." target="_blank" rel="noopener" data-en="Add to calendar ↗" data-or="କ୍ୟାଲେଣ୍ଡରରେ ଯୋଡନ୍ତୁ ↗">Add to calendar ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. THE CELEBRATIONS (UNFOLDING PAPER FAN CARDS) -->
+<section class="celebrations-sec" id="celebrations" data-section-name="The celebrations">
+  <div class="inner">
+    <div class="eyebrow reveal" data-en="Wedding Schedule" data-or="କାର୍ଯ୍ୟସୂଚୀ">Wedding Schedule</div>
+    <h2 class="section-title reveal"><span data-en="The " data-or=""></span><em data-en="celebrations" data-or="ମାଙ୍ଗଳିକ କାର୍ଯ୍ୟକ୍ରମ">celebrations</em></h2>
+    <div class="fan-stack">
+
+      <div class="fan-card reveal-fan" style="--fc:#1f7a68">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">✦</div></div>
+        <div class="fan-body">
+          <div class="f-date" data-en="24 Jan 2027 · Sunday" data-or="ତା. ୨୪.୦୧.୨୦୨୭ · ରବିବାର">24 Jan 2027 · Sunday</div>
+          <h3 data-en="Matipaka" data-or="ମାଟିପାକା">Matipaka</h3>
+          <div class="f-time" data-en="7:00 PM – 9:15 PM" data-or="ସନ୍ଧ୍ୟା ଘ. ୭.୦୦ ମି. – ଘ. ୯.୧୫ ମି.">7:00 PM – 9:15 PM</div>
+        </div>
+      </div>
+
+      <div class="fan-card reveal-fan" style="--fc:#6d479c">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">✦</div></div>
+        <div class="fan-body">
+          <div class="f-date" data-en="25 Jan 2027 · Monday" data-or="ତା. ୨୫.୦୧.୨୦୨୭ · ସୋମବାର">25 Jan 2027 · Monday</div>
+          <h3 data-en="Devaganasana &amp; Kuanra Dharama" data-or="ଦେବଗଣସନ ଓ କୁଆଁରଧରମ">Devaganasana &amp; Kuanra Dharama</h3>
+          <div class="f-time" data-en="9:12 AM – 12:12 PM" data-or="ସକାଳ ଘ. ୯.୧୨ ମି. – ଘ. ୧୨.୧୨ ମି.">9:12 AM – 12:12 PM</div>
+        </div>
+      </div>
+
+      <div class="fan-card reveal-fan" style="--fc:#d49a2a">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">✦</div></div>
+        <div class="fan-body">
+          <div class="f-date" data-en="26 Jan 2027 · Tuesday" data-or="ତା. ୨୬.୦୧.୨୦୨୭ · ମଙ୍ଗଳବାର">26 Jan 2027 · Tuesday</div>
+          <h3 data-en="Thalucha" data-or="ଥାଳଉଁଚା">Thalucha</h3>
+          <div class="f-time" data-en="9:00 AM – 12:45 PM" data-or="ସକାଳ ଘ. ୯.୦୦ ମି. – ଘ. ୧୨.୪୫ ମି.">9:00 AM – 12:45 PM</div>
+        </div>
+      </div>
+
+      <div class="fan-card reveal-fan" style="--fc:#b84c75">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">✦</div></div>
+        <div class="fan-body">
+          <div class="f-date" data-en="26 Jan 2027 · Tuesday" data-or="ତା. ୨୬.୦୧.୨୦୨୭ · ମଙ୍ଗଳବାର">26 Jan 2027 · Tuesday</div>
+          <h3 data-en="Alankara Dharana" data-or="ଅଳଙ୍କାରଧାରଣ">Alankara Dharana</h3>
+          <div class="f-time" data-en="2:48 PM – 5:35 PM" data-or="ଅପରାହ୍ନ ଘ. ୨.୪୮ ମି. – ଘ. ୫.୩୫ ମି.">2:48 PM – 5:35 PM</div>
+        </div>
+      </div>
+
+      <div class="fan-card reveal-fan" style="--fc:#495a8f">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">✦</div></div>
+        <div class="fan-body">
+          <div class="f-date" data-en="26 Jan 2027 · Tuesday" data-or="ତା. ୨୬.୦୧.୨୦୨୭ · ମଙ୍ଗଳବାର">26 Jan 2027 · Tuesday</div>
+          <h3 data-en="Baranugamana (Baraat)" data-or="ବରାନୁଗମନ">Baranugamana (Baraat)</h3>
+          <div class="f-time" data-en="7:05 PM – 8:57 PM" data-or="ରାତ୍ର ଘ. ୭.୦୫ ମି. – ଘ. ୮.୫୭ ମି.">7:05 PM – 8:57 PM</div>
+        </div>
+      </div>
+
+      <div class="fan-card reveal-fan" style="--fc:#9e2a4b">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">♥</div></div>
+        <div class="fan-body">
+          <div class="f-badge" data-en="Sacred Wedding" data-or="ଶୁଭ ବିବାହ">Sacred Wedding</div>
+          <div class="f-date" data-en="26 Jan 2027 · Tuesday (Night)" data-or="ତା. ୨୬.୦୧.୨୦୨୭ · ମଙ୍ଗଳବାର (ରାତ୍ର)">26 Jan 2027 · Tuesday (Night)</div>
+          <h3 data-en="Bibaha Panigrahana" data-or="ବିବାହ ପାଣିଗ୍ରହଣ">Bibaha Panigrahana</h3>
+          <div class="f-time" data-en="12:05 AM – 12:48 AM · Bride's Residence (Odiapali)" data-or="ରାତ୍ର ଘ. ୧୨.୦୫ – ଘ. ୧୨.୪୮ · କନ୍ୟା ବାସଭବନ (ଓଡିଆପାଲି)">12:05 AM – 12:48 AM · Bride's Residence (Odiapali)</div>
+        </div>
+      </div>
+
+      <div class="fan-card is-reception reveal-fan" style="--fc:#c4973c">
+        <div class="fan-stage"><div class="fan-blades"><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div></div><div class="fan-hub">★</div></div>
+        <div class="fan-body">
+          <div class="f-badge" data-en="★ Grand Reception" data-or="★ ରିସେପ୍ସନ୍">★ Grand Reception</div>
+          <div class="f-date" data-en="Wednesday · 27 January 2027" data-or="ତା. ୨୭.୦୧.୨୦୨୭ · ବୁଧବାର">Wednesday · 27 January 2027</div>
+          <h3 data-en="Reception" data-or="ରିସେପ୍ସନ୍">Reception</h3>
+          <div class="f-time" data-en="7:30 PM Onwards · Satyanarayan Pada, Balangir" data-or="ରାତ୍ର ଘ. ୭.୩୦ ମି. ଠାରୁ · ସତ୍ୟନାରାୟଣ ପଡା, ବଲାଙ୍ଗିର">7:30 PM Onwards · Satyanarayan Pada, Balangir</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. LITTLE MOMENTS (CURTAIN-REVEAL FRAMES) -->
+<section class="moments-sec" id="moments" data-section-name="Little moments">
+  <div class="inner">
+    <h2 class="section-title reveal"><span data-en="Little " data-or=""></span><em data-en="moments" data-or="ମଧୁର ମୁହୂର୍ତ୍ତ">moments</em></h2>
+    <div class="moments-grid">
+      <div class="moment-frame reveal-curtain"><div class="moment-curtain">✦</div><div class="sym">♡</div><small data-en="SHUBHA PARINAYA" data-or="ଶୁଭ ପରିଣୟ">SHUBHA PARINAYA</small></div>
+      <div class="moment-frame reveal-curtain"><div class="moment-curtain">✦</div><div class="sym">✧</div><small data-en="SIKU &amp; ROSHNI" data-or="ସିକୁ ଓ ରୋଶନୀ">SIKU &amp; ROSHNI</small></div>
+      <div class="moment-frame reveal-curtain"><div class="moment-curtain">✦</div><div class="sym">♥</div><small data-en="FOREVER TOGETHER" data-or="ଚିରଦିନ ଏକାଠି">FOREVER TOGETHER</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VENUE & FAMILY -->
+<section class="venue-sec" id="venue" data-section-name="Meet us in Balangir">
+  <div class="inner reveal">
+    <h2 class="section-title"><span data-en="Meet us in " data-or=""></span><em data-en="Balangir" data-or="ବଲାଙ୍ଗିରରେ ଭେଟ ହେବା">Balangir</em></h2>
+    <div class="venue-arch">
+      <div class="pin">📍</div>
+      <h3 data-en="Satyanarayan Pada, Balangir" data-or="ସତ୍ୟନାରାୟଣ ପଡା, ବଲାଙ୍ଗିର">Satyanarayan Pada, Balangir</h3>
+      <p data-en="Wedding on 26 Jan 2027 at Bride’s Residence (Odiapali).<br>Reception on 27 Jan 2027 at 7:30 PM at Satyanarayan Pada, Balangir." data-or="ଶୁଭ ବିବାହ ୨୬ ଜାନୁଆରୀ ୨୦୨୭ (କନ୍ୟା ବାସଭବନ, ଓଡିଆପାଲି) ।<br>ରିସେପ୍ସନ୍ ୨୭ ଜାନୁଆରୀ ୨୦୨୭ ରାତ୍ର ୭.୩୦ (ସତ୍ୟନାରାୟଣ ପଡା, ବଲାଙ୍ଗିର) ।">Wedding on 26 Jan 2027 at Bride’s Residence (Odiapali).<br>Reception on 27 Jan 2027 at 7:30 PM at Satyanarayan Pada, Balangir.</p>
+      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Satyanarayan+Pada+Balangir+Odisha" target="_blank" rel="noopener" data-en="Get directions ↗" data-or="ଦିଗନିର୍ଦ୍ଦେଶ ↗">Get directions ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="family-sec" id="family" data-section-name="Hosts & family">
+  <div class="inner reveal">
+    <h2 class="section-title"><span data-en="Hosts &amp; " data-or=""></span><em data-en="family" data-or="ପରିବାର ଓ ନିମନ୍ତ୍ରକ">family</em></h2>
+    <div class="family-grid">
+      <div>
+        <h4 data-en="Invited By" data-or="ବିନୀତ">Invited By</h4>
+        <p data-en="Smt. Golapi Patel<br>Sri Sudhir Patel<br>Duduka, Dist. Balangir" data-or="ଶ୍ରୀମତୀ ଗୋଲାପୀ ପଟେଲ<br>ଶ୍ରୀଯୁକ୍ତ ସୁଧୀର ପଟେଲ<br>ଡୁଡୁକା, ଜି. ବଲାଙ୍ଗିର">Smt. Golapi Patel<br>Sri Sudhir Patel<br>Duduka, Dist. Balangir</p>
+      </div>
+      <div>
+        <h4 data-en="Contact &amp; Elders" data-or="ଯୋଗାଯୋଗ ଓ ଗୁରୁଜନବୃନ୍ଦ">Contact &amp; Elders</h4>
+        <p class="elders-col" data-en="Smt. Binodini Patel &amp; Late Narayan Patel<br>Late Subashini Patel &amp; Sri Suresh Patel<br>Smt. Padmini Patel &amp; Sri Asit Kumar Patel<br>Smt. Namita Patel &amp; Sri Bineet Patel<br>Sriman Amit Kumar Patel" data-or="ଶ୍ରୀମତୀ ବିନୋଦିନୀ ପଟେଲ ଓ ସ୍ୱର୍ଗତ ନାରାୟଣ ପଟେଲ<br>ସ୍ୱର୍ଗତ ସୁବାଷିନୀ ପଟେଲ ଓ ଶ୍ରୀଯୁକ୍ତ ସୁରେଶ ପଟେଲ<br>ଶ୍ରୀମତୀ ପଦ୍ମିନୀ ପଟେଲ ଓ ଶ୍ରୀଯୁକ୍ତ ଅସିତ କୁମାର ପଟେଲ<br>ଶ୍ରୀମତୀ ନମିତା ପଟେଲ ଓ ଶ୍ରୀଯୁକ୍ତ ବିନୀତ ପଟେଲ<br>ଶ୍ରୀମାନ ଅମିତ କୁମାର ପଟେଲ">Smt. Binodini Patel &amp; Late Narayan Patel<br>Late Subashini Patel &amp; Sri Suresh Patel<br>Smt. Padmini Patel &amp; Sri Asit Kumar Patel<br>Smt. Namita Patel &amp; Sri Bineet Patel<br>Sriman Amit Kumar Patel</p>
+      </div>
+    </div>
+    <div class="awaiting-box">
+      <h4 data-en="Awaiting Your Presence (Apekshyare)" data-or="ଅପେକ୍ଷାରେ">Awaiting Your Presence (Apekshyare)</h4>
+      <p data-en="Aliva, Ankita, Aliv, Ankit, Aman, Arpita, Armaan, Ayush, Aadya, Ahil, Astik, Adyansh, Aarav, Swastik, Anshika, Satwik,<br><strong>The Patel Family &amp; Relatives</strong>" data-or="ଅଲିଭା, ଅଙ୍କିତା, ଅଲିଭ, ଅଙ୍କିତ, ଅମନ, ଅର୍ପିତା, ଅରମାନ, ଆୟୁଷ, ଆଦ୍ୟା, ଆହିଲ, ଆସ୍ତିକ, ଆଦ୍ୟାଶା, ଆରଭ, ସ୍ୱସ୍ତିକ, ଆଂଶିକା, ସାତ୍ତ୍ୱିକ,<br><strong>ପଟେଲ ପରିବାର ଓ ବନ୍ଧୁବର୍ଗ</strong>">Aliva, Ankita, Aliv, Ankit, Aman, Arpita, Armaan, Ayush, Aadya, Ahil, Astik, Adyansh, Aarav, Swastik, Anshika, Satwik,<br><strong>The Patel Family &amp; Relatives</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. YOUR REPLY / BLESSINGS -->
+<section class="reply-sec" id="reply" data-section-name="Your reply">
+  <div class="inner reveal">
+    <h2 class="section-title"><span data-en="Your " data-or=""></span><em data-en="reply" data-or="ଆପଣଙ୍କ ବାର୍ତ୍ତା">reply</em></h2>
+    <div class="reply-card">
+      <label data-en="Your name" data-or="ଆପଣଙ୍କ ନାମ">Your name</label>
+      <input type="text" id="rName" placeholder="Enter your name">
+      <label data-en="Guests (including you)" data-or="ଅତିଥି ସଂଖ୍ୟା">Guests (including you)</label>
+      <div class="stepper">
+        <button type="button" id="gMinus">−</button>
+        <strong id="gCount">1</strong>
+        <button type="button" id="gPlus">+</button>
+      </div>
+      <label data-en="Which celebrations?" data-or="କେଉଁ ଉତ୍ସବରେ ଯୋଗଦେବେ?">Which celebrations?</label>
+      <div class="checks">
+        <label><input type="checkbox" checked> Matipaka (24 Jan)</label>
+        <label><input type="checkbox" checked> Devaganasana (25 Jan)</label>
+        <label><input type="checkbox" checked> Wedding (26 Jan)</label>
+        <label><input type="checkbox" checked> Reception (27 Jan)</label>
+      </div>
+      <label data-en="A wish for us (optional)" data-or="ଶୁଭକାମନା (ଇଚ୍ଛାଧୀନ)">A wish for us (optional)</label>
+      <textarea id="rWish" rows="2" placeholder="Wishing Siku &amp; Roshni a lifetime of love..."></textarea>
+      <div style="text-align:center;margin-top:16px">
+        <button type="button" class="btn primary" id="previewReplyBtn" data-en="Preview reply" data-or="ବାର୍ତ୍ତା ଦେଖନ୍ତୁ">Preview reply</button>
+      </div>
+      <div class="reply-preview" id="replyPreview"></div>
+    </div>
+    <div class="call-row">
+      <a class="call-pill" href="tel:+917008081292">📞 +91 70080 81292</a>
+      <a class="call-pill" href="tel:+917008646296">📞 +91 70086 46296</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#home" class="btn back-top" data-en="Back to the beginning ↑" data-or="ଆରମ୍ଭକୁ ଫେରନ୍ତୁ ↑">Back to the beginning ↑</a><br>
+  <span data-en="WITH WARM REGARDS · PATEL FAMILY, DUDUKA (BALANGIR)" data-or="ବିନୀତ · ପଟେଲ ପରିବାର, ଡୁଡୁକା (ବଲାଙ୍ଗିର)">WITH WARM REGARDS · PATEL FAMILY, DUDUKA (BALANGIR)</span>
+</footer>
+
+<!-- 9. FIXED BOTTOM DOCK -->
+<div class="bottom-dock">
+  <button type="button" class="dock-btn" id="musicBtn" aria-label="Toggle music">♫</button>
+  <button type="button" class="dock-pill" id="sectionPill">Our invitation ⌄</button>
+  <button type="button" class="dock-btn" id="menuBtn" aria-label="Open navigation menu">☰</button>
+</div>
+
+<!-- Quick-Jump Navigation Drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-sheet">
+    <div class="eyebrow" data-en="Jump to section" data-or="ଯେ କୌଣସି ଭାଗକୁ ଯାଆନ୍ତୁ">Jump to section</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#invitation">Our Invitation</a>
+      <a href="#save-date">Save the Date</a>
+      <a href="#celebrations">Celebrations</a>
+      <a href="#moments">Little Moments</a>
+      <a href="#venue">Venue</a>
+      <a href="#family">Hosts &amp; Family</a>
+      <a href="#reply">Your Reply</a>
+    </div>
+  </div>
+</div>
+
+<audio id="weddingMusic" src="wedding-music.mp3" preload="auto" loop></audio>
+
+<script>
+// Curtain Open
+function liftCurtain(){
+  const c=document.getElementById('curtain');
+  if(c.classList.contains('lifted'))return;
+  c.classList.add('lifted');
+  document.body.classList.remove('locked');
+  startMusicIfNeeded();
+}
+document.getElementById('pullBowBtn').addEventListener('click',liftCurtain);
+document.getElementById('skipBtn').addEventListener('click',liftCurtain);
+
+// Bilingual Toggle
+let currentLang='en';
+function setLang(lang){
+  currentLang=lang;
+  document.body.classList.toggle('lang-or',lang==='or');
+  document.getElementById('btnEn').classList.toggle('active',lang==='en');
+  document.getElementById('btnOr').classList.toggle('active',lang==='or');
+  document.querySelectorAll('[data-en][data-or]').forEach(el=>{
+    el.innerHTML=el.getAttribute('data-'+lang);
+  });
+}
+document.getElementById('btnEn').addEventListener('click',()=>setLang('en'));
+document.getElementById('btnOr').addEventListener('click',()=>setLang('or'));
+
+// Scroll Progress & Active Section Pill
+const sections=[...document.querySelectorAll('[data-section-name]')];
+const sectionPill=document.getElementById('sectionPill');
+const progressBar=document.getElementById('scrollProgress');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  if(h>0)progressBar.style.width=(y/h*100)+'%';
+  let current='Our invitation';
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top<window.innerHeight*0.45){
+      current=sec.getAttribute('data-section-name');
+    }
+  });
+  sectionPill.textContent=current+' ⌄';
+},{passive:true});
+
+// Intersection Observers for Reveal, Unfolding Paper Fans & Curtain Frames
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.16});
+document.querySelectorAll('.reveal,.reveal-curtain').forEach(el=>revealObs.observe(el));
+
+const fanObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('open');
+      fanObs.unobserve(e.target);
+    }
+  });
+},{threshold:.32});
+document.querySelectorAll('.reveal-fan').forEach(el=>{
+  fanObs.observe(el);
+  el.addEventListener('click',()=>el.classList.toggle('open'));
+});
+
+// Envelope Tap-to-Open (and auto-open on scroll)
+const envCard=document.getElementById('envCard');
+envCard.addEventListener('click',()=>envCard.classList.toggle('opened'));
+const envObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)setTimeout(()=>envCard.classList.add('opened'),450)});
+},{threshold:.45});
+envObs.observe(envCard);
+
+// Navigation Drawer
+const navDrawer=document.getElementById('navDrawer');
+document.getElementById('menuBtn').addEventListener('click',()=>navDrawer.classList.toggle('open'));
+sectionPill.addEventListener('click',()=>navDrawer.classList.toggle('open'));
+navDrawer.addEventListener('click',e=>{if(e.target===navDrawer||e.target.tagName==='A')navDrawer.classList.remove('open')});
+
+// Guest Stepper & Preview Reply
+let guests=1;
+document.getElementById('gMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);document.getElementById('gCount').textContent=guests});
+document.getElementById('gPlus').addEventListener('click',()=>{guests=Math.min(20,guests+1);document.getElementById('gCount').textContent=guests});
+document.getElementById('previewReplyBtn').addEventListener('click',()=>{
+  const name=document.getElementById('rName').value.trim()||'Dear Guest';
+  const wish=document.getElementById('rWish').value.trim();
+  const box=document.getElementById('replyPreview');
+  box.style.display='block';
+  box.innerHTML=`<strong>Thank you, ${name}!</strong> (${guests} guest${guests>1?'s':''})<br>${wish?`“${wish}”`:'We look forward to celebrating with you.'}`;
+});
+
+// Subtle Ambient Petals
+setInterval(()=>{
+  if(document.hidden)return;
+  const p=document.createElement('span');
+  p.className='petal';
+  const sz=(6+Math.random()*6)+'px';
+  p.style.width=sz;p.style.height=sz;
+  p.style.left=(Math.random()*100)+'%';
+  p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+  p.style.animationDuration=(8+Math.random()*6)+'s';
+  document.getElementById('petalLayer').appendChild(p);
+  setTimeout(()=>p.remove(),14000);
+},2200);
+
+// Play the supplied wedding music after the guest opens the invitation.
+const weddingMusic=document.getElementById('weddingMusic');
+const musicBtn=document.getElementById('musicBtn');
+function syncMusicButton(){
+  const active=!weddingMusic.paused;
+  musicBtn.classList.toggle('playing',active);
+  musicBtn.setAttribute('aria-pressed',String(active));
+  musicBtn.setAttribute('aria-label',active?'Pause music':'Play music');
+}
+function startMusicIfNeeded(){
+  weddingMusic.play().then(syncMusicButton).catch(syncMusicButton);
+}
+weddingMusic.addEventListener('play',syncMusicButton);
+weddingMusic.addEventListener('pause',syncMusicButton);
+musicBtn.setAttribute('aria-pressed','false');
+musicBtn.addEventListener('click',()=>{
+  if(weddingMusic.paused)startMusicIfNeeded();
+  else weddingMusic.pause();
+});
+</script>
+</body>
+</html>
