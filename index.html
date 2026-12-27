@@ -257,6 +257,11 @@ body.lang-or .cal-month{font-family:'Noto Sans Oriya',serif;font-size:24px}
   border:2px solid var(--ruby);animation:heartRing 1.8s ease-in-out infinite;
 }
 .cal-day.mark-wedding{color:var(--ruby);font-weight:600;background:rgba(122,28,54,.08)}
+.cal-day.mark-pre::after{
+  content:"";position:absolute;inset:2px;border-radius:50%;
+  border:2px solid var(--gold);animation:heartRing 1.8s ease-in-out infinite;
+}
+.cal-day.mark-pre{color:var(--gold);font-weight:600;background:rgba(196,151,60,.1)}
 .cal-day.mark-reception{color:var(--emerald);font-weight:600;background:rgba(14,61,52,.1)}
 .cal-day.mark-reception::after{border-color:var(--emerald);animation-delay:.4s}
 @keyframes heartRing{0%,100%{transform:scale(.95);opacity:.9}50%{transform:scale(1.08);opacity:.5}}
@@ -366,39 +371,59 @@ body.lang-or .cal-month{font-family:'Noto Sans Oriya',serif;font-size:24px}
 }
 
 /* =========================================================
-   8. "YOUR REPLY / BLESSINGS" CARD
+   8. "SEND A LITTLE WISH" — BLESSINGS LAMP & STARS
    ========================================================= */
-.reply-sec{background:linear-gradient(180deg,var(--emerald),#092923);color:#fdf8ee;padding-bottom:96px}
-.reply-sec .section-title{color:#fceabb}
-.reply-sec .section-title em{color:var(--gold-light)}
-.reply-card{
-  max-width:480px;margin:0 auto;padding:30px 24px;border-radius:20px;
-  background:#fffdf8;color:var(--ink);border:2px solid var(--gold);
-  box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left;
+.wish-sec{
+  background:linear-gradient(180deg,var(--emerald),#092923);
+  color:#fdf8ee;padding-bottom:96px;text-align:center;
 }
-.reply-card label{display:block;font:600 10px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.14em;color:var(--emerald);text-transform:uppercase;margin:14px 0 6px}
-.reply-card input,.reply-card textarea{
-  width:100%;padding:10px 12px;border:1px solid rgba(196,151,60,.55);
-  border-radius:10px;background:#fdf8ee;color:var(--ink);font-size:15px;
+.wish-sec .section-title{color:#fceabb}
+.wish-sec .section-title em{color:var(--gold-light)}
+.wish-sub{font-size:17px;line-height:1.8;color:#f3e3b8;max-width:500px;margin:0 auto 22px}
+.wish-wall{
+  max-width:620px;margin:18px auto 16px;overflow:hidden;
+  border-top:1px solid rgba(232,200,114,.3);border-bottom:1px solid rgba(232,200,114,.3);
+  padding:10px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
 }
-.stepper{display:inline-flex;align-items:center;gap:14px;margin-top:4px}
-.stepper button{
-  width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);
-  background:#fff;color:var(--emerald);font-weight:600;
+.wish-track{display:flex;gap:28px;width:max-content;animation:wishMarquee 26s linear infinite}
+.wish-wall:hover .wish-track{animation-play-state:paused}
+.wish-chip-wall{font-size:15px;font-style:italic;color:#fceabb;white-space:nowrap}
+@keyframes wishMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.preset-wishes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 20px;max-width:580px}
+.preset-btn{
+  border:1.5px solid rgba(232,200,114,.55);background:rgba(255,252,245,.08);
+  color:#fceabb;padding:8px 16px;border-radius:99px;font-size:14px;transition:.25s;
 }
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:14px}
-.checks label{display:flex;align-items:center;gap:6px;margin:0;text-transform:none;letter-spacing:0;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink)}
-.checks input{width:auto}
-.reply-preview{
-  display:none;margin-top:16px;padding:14px;border-radius:12px;
-  background:rgba(14,61,52,.08);border:1px solid var(--gold);color:var(--emerald);
-  font-size:15px;text-align:center;
+.preset-btn:hover{background:var(--gold-light);color:var(--emerald);transform:translateY(-2px)}
+.blessing-counter{
+  display:inline-flex;align-items:center;gap:8px;margin:6px auto 14px;
+  padding:7px 18px;border-radius:99px;
+  background:rgba(232,200,114,.14);border:1px solid rgba(232,200,114,.5);
+  color:#fceabb;font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.1em;
 }
-.call-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 12px}
+.blessing-toast{
+  min-height:24px;font-size:16px;font-style:italic;color:#fceabb;
+  margin-top:12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;
+}
+.blessing-toast.show{opacity:1;transform:none}
+.lamp-area{height:120px;position:relative;overflow:hidden;margin:12px auto 0;max-width:520px}
+.float-blessing{
+  position:absolute;bottom:-24px;left:50%;font-size:28px;
+  animation:blessingRise 4s ease-out forwards;
+  filter:drop-shadow(0 0 12px #ffc86b);
+  pointer-events:none;
+}
+@keyframes blessingRise{
+  0%{transform:translate(-50%,0) rotate(-6deg) scale(.85);opacity:1}
+  100%{transform:translate(calc(-50% + var(--drift)),-135px) rotate(14deg) scale(1.18);opacity:0}
+}
+.call-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 8px}
 .call-pill{
   padding:11px 20px;border-radius:99px;text-decoration:none;
   border:1.5px solid var(--gold-light);background:rgba(255,252,245,.1);color:#fceabb;
-  font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.08em;
+  font:600 11px 'Montserrat','Noto Sans Oriya',sans-serif;letter-spacing:.08em;transition:.25s;
 }
 .call-pill:hover{background:var(--gold-light);color:var(--emerald)}
 
@@ -579,10 +604,11 @@ footer{
         <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
         <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
         <div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div>
-        <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day mark-wedding">26</div><div class="cal-day mark-reception">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+        <div class="cal-day mark-pre">24</div><div class="cal-day mark-pre">25</div><div class="cal-day mark-wedding">26</div><div class="cal-day mark-reception">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
         <div class="cal-day">31</div>
       </div>
-      <div class="cal-legend">
+      <div class="cal-legend" style="flex-wrap:wrap;gap:10px 16px">
+        <span><i style="background:var(--gold)"></i><span data-en="24–25 Jan · Pre-Wedding" data-or="୨୪–୨୫ ଜାନୁଆରୀ · ମାଙ୍ଗଳିକ">24–25 Jan · Pre-Wedding</span></span>
         <span><i style="background:var(--ruby)"></i><span data-en="26 Jan · Wedding" data-or="୨୬ ଜାନୁଆରୀ · ବିବାହ">26 Jan · Wedding</span></span>
         <span><i style="background:var(--emerald)"></i><span data-en="27 Jan · Reception" data-or="୨୭ ଜାନୁଆରୀ · ରିସେପ୍ସନ୍">27 Jan · Reception</span></span>
       </div>
@@ -687,7 +713,7 @@ footer{
       <div class="pin">📍</div>
       <h3 data-en="Satyanarayan Pada, Balangir" data-or="ସତ୍ୟନାରାୟଣ ପଡା, ବଲାଙ୍ଗିର">Satyanarayan Pada, Balangir</h3>
       <p data-en="Wedding on 26 Jan 2027 at Bride’s Residence (Odiapali).<br>Reception on 27 Jan 2027 at 7:30 PM at Satyanarayan Pada, Balangir." data-or="ଶୁଭ ବିବାହ ୨୬ ଜାନୁଆରୀ ୨୦୨୭ (କନ୍ୟା ବାସଭବନ, ଓଡିଆପାଲି) ।<br>ରିସେପ୍ସନ୍ ୨୭ ଜାନୁଆରୀ ୨୦୨୭ ରାତ୍ର ୭.୩୦ (ସତ୍ୟନାରାୟଣ ପଡା, ବଲାଙ୍ଗିର) ।">Wedding on 26 Jan 2027 at Bride’s Residence (Odiapali).<br>Reception on 27 Jan 2027 at 7:30 PM at Satyanarayan Pada, Balangir.</p>
-      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Satyanarayan+Pada+Balangir+Odisha" target="_blank" rel="noopener" data-en="Get directions ↗" data-or="ଦିଗନିର୍ଦ୍ଦେଶ ↗">Get directions ↗</a>
+      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=20.7225680,83.4932811" target="_blank" rel="noopener" data-en="Get directions ↗" data-or="ଦିଗନିର୍ଦ୍ଦେଶ ↗">Get directions ↗</a>
     </div>
   </div>
 </section>
@@ -712,33 +738,37 @@ footer{
   </div>
 </section>
 
-<!-- 8. YOUR REPLY / BLESSINGS -->
-<section class="reply-sec" id="reply" data-section-name="Your reply">
+<!-- 8. SEND A LITTLE WISH — BLESSINGS LAMP & STARS -->
+<section class="wish-sec" id="wish" data-section-name="Little wish">
   <div class="inner reveal">
-    <h2 class="section-title"><span data-en="Your " data-or=""></span><em data-en="reply" data-or="ଆପଣଙ୍କ ବାର୍ତ୍ତା">reply</em></h2>
-    <div class="reply-card">
-      <label data-en="Your name" data-or="ଆପଣଙ୍କ ନାମ">Your name</label>
-      <input type="text" id="rName" placeholder="Enter your name">
-      <label data-en="Guests (including you)" data-or="ଅତିଥି ସଂଖ୍ୟା">Guests (including you)</label>
-      <div class="stepper">
-        <button type="button" id="gMinus">−</button>
-        <strong id="gCount">1</strong>
-        <button type="button" id="gPlus">+</button>
+    <div class="eyebrow" style="color:var(--gold-light)" data-en="Your presence is our present" data-or="ଆପଣଙ୍କ ଆଗମନ ଆମର ସୌଭାଗ୍ୟ">Your presence is our present</div>
+    <h2 class="section-title"><span data-en="Send a " data-or=""></span><em data-en="little wish" data-or="ଶୁଭକାମନା ପଠାନ୍ତୁ">little wish</em></h2>
+    <p class="wish-sub" data-en="Tap a wish below or light a blessings lamp &amp; star filled with your warm wishes for Siku &amp; Roshni." data-or="ନବ ଦମ୍ପତିଙ୍କ ପାଇଁ ଏକ ଶୁଭକାମନା ବାଛନ୍ତୁ କିମ୍ବା ଆଶୀର୍ବାଦ ଦୀପ ଓ ତାରା ପ୍ରଜ୍ୱଳିତ କରନ୍ତୁ ।">Tap a wish below or light a blessings lamp &amp; star filled with your warm wishes for Siku &amp; Roshni.</p>
+
+    <div class="wish-wall" aria-label="Guest blessings ribbon">
+      <div class="wish-track" id="wishTrack">
+        <span class="wish-chip-wall">✦ “Wishing Siku &amp; Roshni a lifetime of love &amp; togetherness!”</span>
+        <span class="wish-chip-wall">✦ “ଶୁଭ ବିବାହର ଅନେକ ଅନେକ ଅଭିନନ୍ଦନ!”</span>
+        <span class="wish-chip-wall">✦ “May Lord Ganesha bless your new journey with endless joy!”</span>
+        <span class="wish-chip-wall">✦ “ନବ ଦମ୍ପତିଙ୍କୁ ହୃଦୟରୁ ଶୁଭାଶୀର୍ବାଦ ♥”</span>
+        <span class="wish-chip-wall">✦ “Wishing Siku &amp; Roshni a lifetime of love &amp; togetherness!”</span>
+        <span class="wish-chip-wall">✦ “ଶୁଭ ବିବାହର ଅନେକ ଅନେକ ଅଭିନନ୍ଦନ!”</span>
+        <span class="wish-chip-wall">✦ “May Lord Ganesha bless your new journey with endless joy!”</span>
+        <span class="wish-chip-wall">✦ “ନବ ଦମ୍ପତିଙ୍କୁ ହୃଦୟରୁ ଶୁଭାଶୀର୍ବାଦ ♥”</span>
       </div>
-      <label data-en="Which celebrations?" data-or="କେଉଁ ଉତ୍ସବରେ ଯୋଗଦେବେ?">Which celebrations?</label>
-      <div class="checks">
-        <label><input type="checkbox" checked> Matipaka (24 Jan)</label>
-        <label><input type="checkbox" checked> Devaganasana (25 Jan)</label>
-        <label><input type="checkbox" checked> Wedding (26 Jan)</label>
-        <label><input type="checkbox" checked> Reception (27 Jan)</label>
-      </div>
-      <label data-en="A wish for us (optional)" data-or="ଶୁଭକାମନା (ଇଚ୍ଛାଧୀନ)">A wish for us (optional)</label>
-      <textarea id="rWish" rows="2" placeholder="Wishing Siku &amp; Roshni a lifetime of love..."></textarea>
-      <div style="text-align:center;margin-top:16px">
-        <button type="button" class="btn primary" id="previewReplyBtn" data-en="Preview reply" data-or="ବାର୍ତ୍ତା ଦେଖନ୍ତୁ">Preview reply</button>
-      </div>
-      <div class="reply-preview" id="replyPreview"></div>
     </div>
+
+    <div class="preset-wishes">
+      <button type="button" class="preset-btn" data-wish-en="Wishing you a lifetime of love!" data-wish-or="ଶୁଭ ବିବାହ ଅଭିନନ୍ଦନ!" data-en="“Wishing you a lifetime of love!”" data-or="“ଶୁଭ ବିବାହ ଅଭିନନ୍ଦନ!”">“Wishing you a lifetime of love!”</button>
+      <button type="button" class="preset-btn" data-wish-en="Blessed union forever!" data-wish-or="ଚିର ସୁଖୀ ହୁଅନ୍ତୁ!" data-en="“Blessed union forever!”" data-or="“ଚିର ସୁଖୀ ହୁଅନ୍ତୁ!”">“Blessed union forever!”</button>
+      <button type="button" class="preset-btn" data-wish-en="Warmest wishes from our family!" data-wish-or="ପରିବାର ତରଫରୁ ଶୁଭାଶୀର୍ବାଦ!" data-en="“Warmest wishes from our family!”" data-or="“ପରିବାର ତରଫରୁ ଶୁଭାଶୀର୍ବାଦ!”">“Warmest wishes from our family!”</button>
+    </div>
+
+    <div class="blessing-counter">✦ <span id="blessCount">108</span> <span data-en="Blessings Showered" data-or="ଆଶୀର୍ବାଦ ପ୍ରାପ୍ତ">Blessings Showered</span></div><br>
+    <button type="button" class="btn primary" id="lampStarBtn" data-en="Light a Blessing Lamp &amp; Star 🪔✨" data-or="ଆଶୀର୍ବାଦ ଦୀପ ଓ ତାରା ଜଳାନ୍ତୁ 🪔✨">Light a Blessing Lamp &amp; Star 🪔✨</button>
+    <div class="blessing-toast" id="blessingToast" aria-live="polite"></div>
+    <div class="lamp-area" id="lampArea"></div>
+
     <div class="call-row">
       <a class="call-pill" href="tel:+917008081292">📞 +91 70080 81292</a>
       <a class="call-pill" href="tel:+917008646296">📞 +91 70086 46296</a>
@@ -770,7 +800,7 @@ footer{
       <a href="#moments">Little Moments</a>
       <a href="#venue">Venue</a>
       <a href="#family">Hosts &amp; Family</a>
-      <a href="#reply">Your Reply</a>
+      <a href="#wish">Little Wish</a>
     </div>
   </div>
 </div>
@@ -858,16 +888,41 @@ document.getElementById('menuBtn').addEventListener('click',()=>navDrawer.classL
 sectionPill.addEventListener('click',()=>navDrawer.classList.toggle('open'));
 navDrawer.addEventListener('click',e=>{if(e.target===navDrawer||e.target.tagName==='A')navDrawer.classList.remove('open')});
 
-// Guest Stepper & Preview Reply
-let guests=1;
-document.getElementById('gMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);document.getElementById('gCount').textContent=guests});
-document.getElementById('gPlus').addEventListener('click',()=>{guests=Math.min(20,guests+1);document.getElementById('gCount').textContent=guests});
-document.getElementById('previewReplyBtn').addEventListener('click',()=>{
-  const name=document.getElementById('rName').value.trim()||'Dear Guest';
-  const wish=document.getElementById('rWish').value.trim();
-  const box=document.getElementById('replyPreview');
-  box.style.display='block';
-  box.innerHTML=`<strong>Thank you, ${name}!</strong> (${guests} guest${guests>1?'s':''})<br>${wish?`“${wish}”`:'We look forward to celebrating with you.'}`;
+// Little Wish — Blessings Lamp & Star
+let blessings=108,toastTimer=null;
+function spawnLampAndStars(customMsg){
+  blessings++;
+  document.getElementById('blessCount').textContent=blessings;
+  const area=document.getElementById('lampArea');
+  const symbols=['🪔','✨','⭐','🏮','🌟'];
+  for(let i=0;i<5;i++){
+    const el=document.createElement('span');
+    el.className='float-blessing';
+    el.textContent=symbols[(i+Math.floor(Math.random()*symbols.length))%symbols.length];
+    el.style.left=(20+Math.random()*60)+'%';
+    el.style.setProperty('--drift',(Math.random()*140-70)+'px');
+    el.style.animationDelay=(i*0.12)+'s';
+    area.appendChild(el);
+    setTimeout(()=>el.remove(),4300);
+  }
+  if(customMsg){
+    const track=document.getElementById('wishTrack');
+    const chip=document.createElement('span');
+    chip.className='wish-chip-wall';
+    chip.textContent=`✦ “${customMsg}”`;
+    track.appendChild(chip);
+  }
+  const toast=document.getElementById('blessingToast');
+  toast.textContent=customMsg
+    ?(currentLang==='or'?`“${customMsg}” — ସିକୁ ଓ ରୋଶନୀଙ୍କ ନିକଟରେ ପହଞ୍ଚିଲା ♥`:`“${customMsg}” — Sent to Siku & Roshni ♥`)
+    :(currentLang==='or'?'ଆପଣଙ୍କ ଆଶୀର୍ବାଦ ଦୀପ ଓ ତାରା ପ୍ରଜ୍ୱଳିତ ହେଲା ♥':'Your blessing lamp & stars are glowing for Siku & Roshni ♥');
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),3400);
+}
+document.getElementById('lampStarBtn').addEventListener('click',()=>spawnLampAndStars(''));
+document.querySelectorAll('.preset-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>spawnLampAndStars(btn.getAttribute('data-wish-'+currentLang)));
 });
 
 // Subtle Ambient Petals
